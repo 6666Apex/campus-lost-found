@@ -1,0 +1,128 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+###
+### 发布一条失物招领信息  POST	告诉后端我要新增数据
+POST http://localhost:8080/lost-items
+Content-Type: application/json
+
+{
+  "title": "蓝牙耳机",
+  "description": "在教学楼丢失了一副黑色蓝牙耳机",
+  "itemType": "LOST",
+  "location": "教学楼三楼",
+  "contact": "13812345678"
+}
+
+### 修改蓝牙耳机信息
+PUT http://localhost:8080/lost-items
+Content-Type: application/json
+
+{
+  "id": 2,
+  "title": "蓝牙耳机",
+  "description": "在教学楼丢失了一副黑色蓝牙耳机，已经更新描述",
+  "itemType": "LOST",
+  "location": "教学楼二楼",
+  "contact": "13812345678"
+}
+
+### 测试删除功能：先新增一条测试数据
+POST http://localhost:8080/lost-items
+Content-Type: application/json
+
+{
+  "title": "删除测试专用物品",
+  "description": "这条数据专门用来测试删除接口",
+  "itemType": "FOUND",
+  "location": "测试地点",
+  "contact": "123456789"
+}
+
+### 测试删除功能
+DELETE http://localhost:8080/lost-items/3
+
+### 根据ID查询失物信息
+GET http://localhost:8080/lost-items/2
+
+### 根据物品名称模糊搜索
+GET http://localhost:8080/lost-items/search?title=蓝牙耳机
+
+### 根据物品类型查询（查询丢失的物品）
+GET http://localhost:8080/lost-items/type?itemType=LOST
+
+### 根据物品类型查询（查询捡到的物品）
+GET http://localhost:8080/lost-items/type?itemType=FOUND
+
+### 查询第一页，每页显示2条
+GET http://localhost:8080/lost-items/page?pageNum=1&pageSize=2
+
+### 查询第二页，每页显示2条
+GET http://localhost:8080/lost-items/page?pageNum=2&pageSize=2
+
+### 查询完整分页信息
+GET http://localhost:8080/lost-items/page-info?pageNum=1&pageSize=2
+
+### 查询第二页
+GET http://localhost:8080/lost-items/page-info?pageNum=2&pageSize=2
+
+### 测试错误页码
+GET http://localhost:8080/lost-items/page-info?pageNum=1&pageSize=-5
+
+### 测试超出总页数
+GET http://localhost:8080/lost-items/page-info?pageNum=100&pageSize=2
+
+### 测试统一返回格式
+GET http://localhost:8080/lost-items/test-result
+
+### 测试错误返回格式
+GET http://localhost:8080/lost-items/test-error
+
+### 测试改造后的分页接口
+GET http://localhost:8080/lost-items/page-info?pageNum=1&pageSize=2
+
+### 测试统一错误返回格式
+GET http://localhost:8080/lost-items/page-info?pageNum=0&pageSize=2
+
+### 查询所有失物招领信息
+GET http://localhost:8080/lost-items
+
+### 根据ID查询失物招领信息
+GET http://localhost:8080/lost-items/1
+
+### 根据名称搜索失物招领信息
+GET http://localhost:8080/lost-items/search?title=校园卡
+
+### 查询所有丢失的物品
+GET http://localhost:8080/lost-items/type?itemType=LOST
+
+### 新增一条失物招领信息
+POST http://localhost:8080/lost-items
+Content-Type: application/json
+
+{
+  "title": "测试用雨伞",
+  "description": "在教学楼门口捡到一把黑色雨伞",
+  "itemType": "FOUND",
+  "location": "教学楼门口",
+  "contact": "13800001111",
+  "status": "OPEN"
+}
+
+### 修改失物招领信息
+PUT http://localhost:8080/lost-items
+Content-Type: application/json
+
+{
+  "id": 5,
+  "title": "测试用雨伞（已修改）",
+  "description": "在教学楼门口捡到一把黑色雨伞，已经更新描述",
+  "itemType": "FOUND",
+  "location": "教学楼二楼",
+  "contact": "13800001111",
+  "status": "OPEN"
+}
+
+### 删除失物招领信息
+DELETE http://localhost:8080/lost-items/5
